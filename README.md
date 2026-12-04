@@ -1,26 +1,21 @@
-# Data Analytics Portfolio
+# Scientist Egong Portfolio
 
-## About Me
+A lightweight, responsive portfolio built with static HTML, CSS, and a small vanilla JavaScript enhancement. It has no build step or external runtime dependencies.
 
-I am a Computer Engineering student developing my skills in data analytics, data science, and artificial intelligence.
+## Pages
 
-## Skills and Tools
+- `index.html` — portfolio introduction, selected projects, skills, education, and contact section
+- `projects/` — individual project pages
+- `skills.html` — skills and areas of study
 
-* **Programming:** Python
-* **Data analysis:** Excel
-* **Data visualization:** Power BI
-* **Currently learning:** SQL and additional data analytics tools
+## Content to add
 
-## Projects
+- Project case study details, visuals, and repository or demo links.
+- Email, GitHub, and LinkedIn links you want to publish.
+- Your CV at `assets/Egong_CV.pdf` before adding a download link.
 
-This section will contain my data analytics projects, including the problem statements, datasets, analysis methods, visualizations, and findings.
+The project pages currently contain only the project names supplied. No project findings, credentials, work history, metrics, or contact details have been invented.
 
-## Learning Goals
+## Hosting
 
-* Strengthen my SQL and data-cleaning skills.
-* Develop practical data visualization and reporting skills.
-* Build projects that demonstrate analytical thinking and evidence-based conclusions.
-
-## Contact
-
-* GitHub: https://github.com/scientistEgong
+Publish the repository root with GitHub Pages, Netlify, Vercel, or another static host.

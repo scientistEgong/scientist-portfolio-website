@@ -1,0 +1,20 @@
+# Local and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Temporary files and local environment secrets
+*.tmp
+*.log
+.env
+.env.*
+!.env.example
+
+# Generated Python artifacts (for future project notebooks/scripts)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+

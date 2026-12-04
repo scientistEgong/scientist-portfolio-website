@@ -1,0 +1,18 @@
+.project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 38px; }
+.project-entry { min-width: 0; padding-top: 18px; border-top: 1px solid var(--line); }
+.project-entry h3 { margin: 0 0 8px; font: 400 clamp(1.3rem, 3vw, 1.75rem)/1.2 var(--serif); }
+.project-entry a { display: inline-block; font-size: .9rem; font-weight: 600; }
+.project-entry p { margin: 0 0 10px; color: var(--mut); font-size: .94rem; }
+.case-content { display: grid; gap: 16px; }
+.case-content p { color: var(--mut); }
+.back-link { display: inline-block; margin-bottom: 26px; color: var(--mut); }
+.page-header { padding: clamp(48px, 9vw, 100px) 0 34px; }
+.page-header h1 { font: 400 clamp(2.3rem, 6vw, 4.3rem)/1.06 var(--serif); }
+.page-header p { max-width: 58ch; margin-top: 16px; color: var(--mut); }
+.content-section { min-height: 80px; padding-top: 24px; border-top: 1px solid var(--line); }
+.page-link { margin-top: 18px; }
+.entry-list { list-style: none; }
+.entry-list li { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.entry-list h2 { padding: 0; color: var(--fg); font-size: 1rem; letter-spacing: 0; text-transform: none; }
+.entry-list p { margin-top: 4px; color: var(--mut); font-size: .94rem; }
+@media (max-width: 520px) { .project-list { grid-template-columns: 1fr; } }
