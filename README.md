@@ -13,4 +13,4 @@ A lightweight, responsive portfolio built with static HTML, CSS, and a small van
 
 ## Hosting
 
-Ready to publish from the repository root with **GitHub Pages** (`Settings` → `Pages` → `Deploy from a branch` → `main` / `/ (root)`), Cloudflare Pages, Netlify, or Vercel. Includes `.nojekyll` so static files are served as-is on GitHub Pages.
+Ready to publish from the repository root with **GitHub Pages** (`Settings` → `Pages` → `Deploy from a branch` → `main` / `/ (root)`), Cloudflare Pages, Netlify, or Vercel.
