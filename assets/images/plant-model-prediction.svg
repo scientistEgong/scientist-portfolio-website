@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
+  <title id="title">How the plant models make a prediction</title>
+  <desc id="desc">A prepared leaf photo is sent to one of three models. Each model ranks its scores and returns up to five supported labels.</desc>
+  <rect width="1200" height="470" rx="24" fill="#f3f7f2"/>
+  <text x="48" y="55" fill="#173c2e" font-family="Arial,sans-serif" font-size="25" font-weight="700">How a prediction is made</text>
+  <text x="48" y="84" fill="#587063" font-family="Arial,sans-serif" font-size="16">The app compares model outputs. It does not confirm a plant diagnosis.</text>
+  <g font-family="Arial,sans-serif">
+    <rect x="44" y="132" width="190" height="270" rx="18" fill="#fff" stroke="#d7e3d9" stroke-width="2"/>
+    <circle cx="139" cy="205" r="45" fill="#e0f1e5"/><path d="M139 235c-34-5-42-31-37-46 26 0 41 12 37 46Zm3 0c2-34 21-48 43-50 3 25-10 44-43 50Z" fill="#33855b"/>
+    <text x="139" y="296" text-anchor="middle" fill="#173c2e" font-size="17" font-weight="700">Prepared leaf</text><text x="139" y="325" text-anchor="middle" fill="#587063" font-size="14">128 × 128 RGB</text>
+    <path d="M244 267h45m-12-12 12 12-12 12" fill="none" stroke="#4e8662" stroke-width="3"/>
+    <rect x="300" y="128" width="530" height="280" rx="18" fill="#fff" stroke="#d7e3d9" stroke-width="2"/>
+    <text x="565" y="164" text-anchor="middle" fill="#173c2e" font-size="17" font-weight="700">Choose a model</text>
+    <rect x="326" y="185" width="478" height="55" rx="11" fill="#e9f4eb"/><circle cx="355" cy="212" r="13" fill="#33855b"/><text x="380" y="218" fill="#173c2e" font-size="16" font-weight="700">Custom CNN</text><text x="780" y="217" text-anchor="end" fill="#587063" font-size="13">trained from scratch</text>
+    <rect x="326" y="252" width="478" height="55" rx="11" fill="#e9f4eb"/><circle cx="355" cy="279" r="13" fill="#33855b"/><text x="380" y="285" fill="#173c2e" font-size="16" font-weight="700">MobileNetV3 features</text><text x="780" y="284" text-anchor="end" fill="#587063" font-size="13">feature extraction</text>
+    <rect x="326" y="319" width="478" height="55" rx="11" fill="#e9f4eb"/><circle cx="355" cy="346" r="13" fill="#33855b"/><text x="380" y="352" fill="#173c2e" font-size="16" font-weight="700">Fine-tuned MobileNetV3</text><text x="780" y="351" text-anchor="end" fill="#587063" font-size="13">transfer learning</text>
+    <path d="M840 267h42m-12-12 12 12-12 12" fill="none" stroke="#4e8662" stroke-width="3"/>
+    <rect x="892" y="132" width="264" height="270" rx="18" fill="#173c2e"/>
+    <text x="1024" y="174" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">Top matches</text>
+    <g fill="#c6ddcd" font-size="14"><text x="920" y="220">1</text><text x="920" y="257">2</text><text x="920" y="294">3</text><text x="920" y="331">4</text><text x="920" y="368">5</text></g>
+    <g stroke="#527a60" stroke-width="1"><path d="M940 214h185M940 251h185M940 288h185M940 325h185M940 362h185"/></g>
+    <g fill="#fff" font-size="13"><text x="946" y="220">Best match</text><text x="946" y="257">Next match</text><text x="946" y="294">Next match</text><text x="946" y="331">Next match</text><text x="946" y="368">Next match</text></g>
+  </g>
+</svg>

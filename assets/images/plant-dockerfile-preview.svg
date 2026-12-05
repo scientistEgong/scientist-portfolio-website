@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" role="img" aria-labelledby="title desc">
+  <title id="title">Dockerfile used by the plant disease app</title>
+  <desc id="desc">A clean code view of the project's Dockerfile, with its Python base image, runtime settings, dependencies, app files, port, and Streamlit start command.</desc>
+  <rect width="1200" height="740" rx="22" fill="#111a16"/>
+  <path d="M0 22Q0 0 22 0h1156q22 0 22 22v58H0z" fill="#1c2a23"/>
+  <circle cx="34" cy="39" r="7" fill="#ed6a5e"/><circle cx="58" cy="39" r="7" fill="#e8bd4a"/><circle cx="82" cy="39" r="7" fill="#62bd75"/>
+  <text x="112" y="45" fill="#dce8df" font-family="Arial,sans-serif" font-size="17" font-weight="700">Dockerfile</text>
+  <text x="1125" y="45" text-anchor="end" fill="#92b89c" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">PROJECT SOURCE</text>
+  <g font-family="Consolas, 'Courier New', monospace" font-size="16">
+    <g fill="#63766b" text-anchor="end"><text x="58" y="123">1</text><text x="58" y="163">2</text><text x="58" y="203">3</text><text x="58" y="243">4</text><text x="58" y="283">5</text><text x="58" y="323">6</text><text x="58" y="363">7</text><text x="58" y="403">8</text><text x="58" y="443">9</text><text x="58" y="483">10</text><text x="58" y="523">11</text><text x="58" y="563">12</text><text x="58" y="603">13</text><text x="58" y="643">14</text><text x="58" y="683">15</text></g>
+    <g fill="#7dd59a"><text x="82" y="123">FROM</text><text x="82" y="163">ENV</text><text x="82" y="203">ENV</text><text x="82" y="243">ENV</text><text x="82" y="283">WORKDIR</text><text x="82" y="323">RUN</text><text x="82" y="443">COPY</text><text x="82" y="483">RUN</text><text x="82" y="563">COPY</text><text x="82" y="603">EXPOSE</text><text x="82" y="643">CMD</text></g>
+    <g fill="#d9e6dc">
+      <text x="172" y="123">python:3.12-slim</text>
+      <text x="172" y="163">PYTHONDONTWRITEBYTECODE=1</text>
+      <text x="172" y="203">PYTHONUNBUFFERED=1</text>
+      <text x="172" y="243">PIP_NO_CACHE_DIR=1</text>
+      <text x="172" y="283">/app</text>
+      <text x="172" y="323">apt-get update \</text>
+      <text x="202" y="363">&amp;&amp; apt-get install -y --no-install-recommends libgomp1 \</text>
+      <text x="202" y="403">&amp;&amp; rm -rf /var/lib/apt/lists/*</text>
+      <text x="172" y="443">requirements.txt .</text>
+      <text x="172" y="483">python -m pip install --upgrade pip \</text>
+      <text x="202" y="523">&amp;&amp; python -m pip install -r requirements.txt</text>
+      <text x="172" y="563">. .</text>
+      <text x="172" y="603">8501</text>
+      <text x="172" y="643">["streamlit", "run", "app.py",</text>
+      <text x="172" y="683">"--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]</text>
+    </g>
+  </g>
+  <text x="82" y="721" fill="#91a79a" font-family="Arial,sans-serif" font-size="13">Formatted view of the project Dockerfile. Comments are removed and long commands are wrapped.</text>
+</svg>

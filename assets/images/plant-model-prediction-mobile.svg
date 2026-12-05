@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 1050" role="img" aria-labelledby="title desc">
+  <title id="title">Mobile view of the plant model prediction flow</title>
+  <desc id="desc">A prepared leaf image is sent to one of three models, then the app ranks the scores and shows five labels.</desc>
+  <rect width="520" height="1050" rx="22" fill="#f3f7f2"/>
+  <text x="28" y="48" fill="#173c2e" font-family="Arial,sans-serif" font-size="22" font-weight="700">How a prediction is made</text>
+  <text x="28" y="77" fill="#587063" font-family="Arial,sans-serif" font-size="15">The app compares model scores. It cannot confirm disease.</text>
+  <g font-family="Arial,sans-serif">
+    <rect x="28" y="105" width="464" height="112" rx="16" fill="#fff" stroke="#d7e3d9" stroke-width="2"/>
+    <circle cx="82" cy="161" r="33" fill="#e0f1e5"/><path d="M82 181c-24-3-30-22-27-33 18 0 29 8 27 33Zm2 0c1-24 15-34 30-35 2 17-7 31-30 35Z" fill="#33855b"/>
+    <text x="132" y="153" fill="#173c2e" font-size="17" font-weight="700">Prepared leaf photo</text><text x="132" y="180" fill="#587063" font-size="15">RGB, 128 × 128 pixels</text>
+    <path d="M260 222v25m-10-10 10 10 10-10" fill="none" stroke="#4e8662" stroke-width="3"/>
+    <text x="28" y="282" fill="#173c2e" font-size="16" font-weight="700">Choose one model</text>
+    <rect x="28" y="300" width="464" height="78" rx="13" fill="#e9f4eb"/><circle cx="63" cy="339" r="12" fill="#33855b"/><text x="88" y="345" fill="#173c2e" font-size="16" font-weight="700">Custom CNN</text><text x="470" y="345" text-anchor="end" fill="#587063" font-size="13">trained from scratch</text>
+    <rect x="28" y="390" width="464" height="78" rx="13" fill="#e9f4eb"/><circle cx="63" cy="429" r="12" fill="#33855b"/><text x="88" y="435" fill="#173c2e" font-size="16" font-weight="700">MobileNetV3 feature model</text>
+    <rect x="28" y="480" width="464" height="78" rx="13" fill="#e9f4eb"/><circle cx="63" cy="519" r="12" fill="#33855b"/><text x="88" y="525" fill="#173c2e" font-size="16" font-weight="700">Fine-tuned MobileNetV3</text>
+    <path d="M260 565v25m-10-10 10 10 10-10" fill="none" stroke="#4e8662" stroke-width="3"/>
+    <rect x="28" y="602" width="464" height="410" rx="16" fill="#173c2e"/>
+    <text x="55" y="644" fill="#fff" font-size="18" font-weight="700">Ranked matches</text><text x="55" y="672" fill="#c6ddcd" font-size="14">The app shows up to five labels</text>
+    <g fill="#fff" font-size="15"><text x="60" y="727">1</text><text x="60" y="779">2</text><text x="60" y="831">3</text><text x="60" y="883">4</text><text x="60" y="935">5</text></g>
+    <g fill="#c6ddcd" font-size="14"><text x="92" y="727">Closest match</text><text x="92" y="779">Next match</text><text x="92" y="831">Next match</text><text x="92" y="883">Next match</text><text x="92" y="935">Next match</text></g>
+    <g stroke="#527a60" stroke-width="1"><path d="M55 744h410M55 796h410M55 848h410M55 900h410M55 952h410"/></g>
+    <text x="55" y="986" fill="#c6ddcd" font-size="12">Example labels only. No prediction scores shown.</text>
+  </g>
+</svg>

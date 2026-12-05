@@ -9,17 +9,55 @@
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: light;
 }
+body[data-theme="dark"] {
+  --bg: #0c0c0d;
+  --fg: #fff;
+  --mut: #b6b6bd;
+  --line: #38383d;
+  --soft: #19191c;
+  --focus: #8aaaff;
+  color-scheme: dark;
+}
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.65 var(--sans); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 17px/1.65 var(--sans);
+  overflow-x: hidden;
+}
 h1, h2, h3, p, dl, dd, ol, ul { margin: 0; padding: 0; }
 a { color: inherit; text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 button { font: inherit; }
 ::selection { background: var(--fg); color: var(--bg); }
-.c { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
-.eyebrow { margin-bottom: 22px; color: var(--mut); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
-.skip { position: absolute; left: -999px; top: 8px; z-index: 20; padding: 8px 14px; background: var(--fg); color: var(--bg); }
+.c {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(clamp(20px, 5vw, 48px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(20px, 5vw, 48px), env(safe-area-inset-right, 0px));
+}
+.eyebrow {
+  margin-bottom: 22px;
+  color: var(--mut);
+  font-size: .78rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  z-index: 20;
+  padding: 8px 14px;
+  background: var(--fg);
+  color: var(--bg);
+}
 .skip:focus { left: 8px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-@media print { .top, .cta, footer .np { display: none; } body { font-size: 11pt; } .sec { padding-top: 24pt; break-inside: avoid; } }
+@media print {
+  header.top, .cta, .theme-toggle, footer .np { display: none; }
+  body { font-size: 11pt; }
+  .sec { padding-top: 24pt; break-inside: avoid; }
+}

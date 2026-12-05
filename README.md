@@ -4,18 +4,13 @@ A lightweight, responsive portfolio built with static HTML, CSS, and a small van
 
 ## Pages
 
-- `index.html` — portfolio introduction, selected projects, skills, education, and contact section
-- `projects/` — individual project pages
+- `index.html` — portfolio introduction, selected projects, credentials, experience, skills, education, and contact section
+- `about.html` — personal story, background, and approach to work
+- `projects/` — project index and individual project case study pages
+- `credentials/` — certificates and digital badges
+- `cv.html` — printable CV page with client-side PDF export (`js/cv-export.js`)
 - `skills.html` — skills and areas of study
-
-## Content to add
-
-- Project case study details, visuals, and repository or demo links.
-- Email, GitHub, and LinkedIn links you want to publish.
-- Your CV at `assets/Egong_CV.pdf` before adding a download link.
-
-The project pages currently contain only the project names supplied. No project findings, credentials, work history, metrics, or contact details have been invented.
 
 ## Hosting
 
-Publish the repository root with GitHub Pages, Netlify, Vercel, or another static host.
+Ready to publish from the repository root with **GitHub Pages** (`Settings` → `Pages` → `Deploy from a branch` → `main` / `/ (root)`), Cloudflare Pages, Netlify, or Vercel. Includes `.nojekyll` so static files are served as-is on GitHub Pages.
