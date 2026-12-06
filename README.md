@@ -13,4 +13,5 @@ A lightweight, responsive portfolio built with static HTML, CSS, and a small van
 
 ## Hosting
 
-Ready to publish from the repository root with **GitHub Pages** (`Settings` → `Pages` → `Deploy from a branch` → `main` / `/ (root)`), Cloudflare Pages, Netlify, or Vercel.
+Hosted on Vercel:
+Link: https://www.scientist-portfolio-website.vercel.app
