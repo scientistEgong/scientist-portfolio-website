@@ -1,8 +1,8 @@
 (() => {
-  const button = document.querySelector('#cv-download');
+  const buttons = document.querySelectorAll('[data-cv-download], #cv-download');
   const sheet = document.querySelector('.cv-sheet');
-  if (!button || !sheet) return;
-  button.addEventListener('click', () => {
+  if (!buttons.length || !sheet) return;
+  const exportPdf = () => {
 
   const pageWidth = 595.28;
   const pageHeight = 841.89;
@@ -23,12 +23,20 @@
   };
 
   const pages = [];
+  const pageLinks = [];
   let commands;
+  let links;
   let y;
   const newPage = () => {
     commands = [];
+    links = [];
     pages.push(commands);
+    pageLinks.push(links);
     y = pageHeight - margin;
+  };
+  const addLink = (x, baseline, width, size, uri) => {
+    if (!uri || width <= 0) return;
+    links.push({ rect: [x, baseline - 2, x + width, baseline + size], uri });
   };
   const text = (value, x, baseline, size, bold = false) => {
     commands.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf 1 0 0 1 ${x.toFixed(2)} ${baseline.toFixed(2)} Tm (${escapePdf(value)}) Tj ET`);
@@ -39,7 +47,7 @@
   const ensureSpace = (height) => {
     if (y - height < margin) newPage();
   };
-  const wrapped = (value, { size = 10, bold = false, indent = 0, leading = size * 1.35, maxWidth = contentWidth - indent } = {}) => {
+  const wrapped = (value, { size = 10, bold = false, indent = 0, leading = size * 1.35, maxWidth = contentWidth - indent, uri = '' } = {}) => {
     const clean = ascii(value).replace(/\s+/g, ' ').trim();
     if (!clean) return;
     const words = clean.split(' ');
@@ -49,6 +57,7 @@
       if (row && measure(candidate, size, bold) > maxWidth) {
         ensureSpace(leading);
         text(row, margin + indent, y, size, bold);
+        if (uri) addLink(margin + indent, y, measure(row, size, bold), size, uri);
         y -= leading;
         row = word;
       } else row = candidate;
@@ -56,6 +65,7 @@
     if (row) {
       ensureSpace(leading);
       text(row, margin + indent, y, size, bold);
+      if (uri) addLink(margin + indent, y, measure(row, size, bold), size, uri);
       y -= leading;
     }
   };
@@ -65,24 +75,48 @@
   const name = sheet.querySelector('h1')?.textContent.trim() || 'Scientist Egong';
   const title = sheet.querySelector('.cv-title')?.textContent.trim() || '';
   const contactItems = [...sheet.querySelectorAll('.cv-contact li')]
-    .map((item) => ascii(item.textContent).replace(/\s+/g, ' ').trim())
-    .filter(Boolean);
+    .map((item) => ({
+      label: ascii(item.textContent).replace(/\s+/g, ' ').trim(),
+      href: item.querySelector('a')?.getAttribute('href') || ''
+    }))
+    .filter((item) => Boolean(item.label));
   text(name, margin + Math.max(0, (contentWidth - measure(name, 20, true)) / 2), y, 20, true);
   y -= 24;
   text(title, margin + Math.max(0, (contentWidth - measure(title, 11, true)) / 2), y, 11, true);
   y -= 16;
+  const contactSep = '  |  ';
+  const contactSepWidth = measure(contactSep, 8.5);
   const contactLines = [];
-  let contactLine = '';
+  let contactLine = [];
+  let contactLineWidth = 0;
   for (const item of contactItems) {
-    const candidate = contactLine ? `${contactLine}  |  ${item}` : item;
-    if (contactLine && measure(candidate, 8.5) > contentWidth) {
-      contactLines.push(contactLine);
-      contactLine = item;
-    } else contactLine = candidate;
+    const itemWidth = measure(item.label, 8.5);
+    const addedWidth = contactLine.length ? contactSepWidth + itemWidth : itemWidth;
+    if (contactLine.length && contactLineWidth + addedWidth > contentWidth) {
+      contactLines.push({ items: contactLine, width: contactLineWidth });
+      contactLine = [item];
+      contactLineWidth = itemWidth;
+    } else {
+      contactLine.push(item);
+      contactLineWidth += addedWidth;
+    }
   }
-  if (contactLine) contactLines.push(contactLine);
-  for (const item of contactLines) {
-    text(item, margin + Math.max(0, (contentWidth - measure(item, 8.5)) / 2), y, 8.5);
+  if (contactLine.length) contactLines.push({ items: contactLine, width: contactLineWidth });
+  for (const row of contactLines) {
+    let cx = margin + Math.max(0, (contentWidth - row.width) / 2);
+    row.items.forEach((item, index) => {
+      if (index > 0) {
+        text(contactSep, cx, y, 8.5);
+        cx += contactSepWidth;
+      }
+      text(item.label, cx, y, 8.5);
+      const itemWidth = measure(item.label, 8.5);
+      if (item.href) {
+        line(cx, y - 1.5, cx + itemWidth, 0.45);
+        addLink(cx, y, itemWidth, 8.5, item.href);
+      }
+      cx += itemWidth;
+    });
     y -= 11;
   }
   y += 2;
@@ -113,11 +147,20 @@
       for (const entry of section.querySelectorAll('.cv-entry')) {
         ensureSpace(36);
         const headingRow = entry.querySelector('.cv-entry-heading');
-        const role = headingRow?.querySelector('h3')?.textContent || '';
+        const roleHeading = headingRow?.querySelector('h3');
+        const role = roleHeading?.textContent || '';
+        const roleHref = roleHeading?.querySelector('a')?.getAttribute('href') || '';
+        let roleUri = '';
+        if (roleHref) {
+          try {
+            const resolved = new URL(roleHref, window.location.href);
+            if (resolved.protocol === 'http:' || resolved.protocol === 'https:') roleUri = resolved.href;
+          } catch (_) {}
+        }
         const date = headingRow?.querySelector('span')?.textContent.trim() || '';
         if (date) text(date, pageWidth - margin - measure(date, 8.5, true), y, 8.5, true);
         const roleMaxWidth = date ? contentWidth - measure(date, 8.5, true) - 12 : contentWidth;
-        wrapped(role, { size: 9.5, bold: true, leading: 12, maxWidth: roleMaxWidth });
+        wrapped(role, { size: 9.5, bold: true, leading: 12, maxWidth: roleMaxWidth, uri: roleUri });
         const org = entry.querySelector('.cv-org');
         if (org) wrapped(org.textContent, { size: 8.8, bold: true, leading: 11 });
         for (const paragraph of entry.querySelectorAll(':scope > p:not(.cv-org)')) wrapped(paragraph.textContent, { size: 9, leading: 12 });
@@ -139,10 +182,19 @@
   const boldFontId = addObject('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
   const pageIds = [];
 
-  for (const pageCommands of pages) {
+  for (let i = 0; i < pages.length; i++) {
+    const pageCommands = pages[i];
+    const linksForPage = pageLinks[i] || [];
+    const annotIds = [];
+    for (const item of linksForPage) {
+      const [x1, y1, x2, y2] = item.rect.map((n) => n.toFixed(2));
+      const annotId = addObject(`<< /Type /Annot /Subtype /Link /Rect [${x1} ${y1} ${x2} ${y2}] /Border [0 0 0] /A << /Type /Action /S /URI /URI (${escapePdf(item.uri)}) >> >>`);
+      annotIds.push(annotId);
+    }
     const stream = `${pageCommands.join('\n')}\n`;
     const streamId = addObject(`<< /Length ${stream.length} >>\nstream\n${stream}endstream`);
-    const pageId = addObject(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${pageWidth.toFixed(2)} ${pageHeight.toFixed(2)}] /Resources << /Font << /F1 ${regularFontId} 0 R /F2 ${boldFontId} 0 R >> >> /Contents ${streamId} 0 R >>`);
+    const annotsEntry = annotIds.length ? ` /Annots [${annotIds.map((id) => `${id} 0 R`).join(' ')}]` : '';
+    const pageId = addObject(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${pageWidth.toFixed(2)} ${pageHeight.toFixed(2)}]${annotsEntry} /Resources << /Font << /F1 ${regularFontId} 0 R /F2 ${boldFontId} 0 R >> >> /Contents ${streamId} 0 R >>`);
     pageIds.push(pageId);
   }
   objects[catalogId - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
@@ -168,5 +220,6 @@
   anchor.click();
   anchor.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  });
+  };
+  for (const button of buttons) button.addEventListener('click', exportPdf);
 })();

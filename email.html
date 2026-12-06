@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Compose and send an email directly to Scientist Egong.">
+<title>Email · Scientist Egong</title>
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="c bar">
+  <a class="logo" href="index.html"><img src="assets/images/profile-portrait.jpeg" alt=""><span>Scientist Egong</span></a>
+  <nav aria-label="Primary"><ul><li><a href="index.html#work">Featured work</a></li><li><a href="projects/">All projects</a></li><li><a href="cv.html">CV</a></li><li><a href="credentials/">Credentials</a></li><li><a href="about.html">About me</a></li></ul></nav>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+  <a class="btn" href="index.html#contact">Get in touch</a>
+</div></header>
+
+<main id="main" class="c email-page">
+  <header class="page-header">
+    <a class="back-link" href="index.html">&larr; Back to portfolio</a>
+    <p class="eyebrow">Direct email</p>
+    <h1>Send an email to Scientist Egong</h1>
+    <p class="page-lede">Write your subject and email below. Your message is addressed directly to Scientist Egong.</p>
+  </header>
+
+  <section class="email-card" aria-label="Compose email">
+    <form class="contact-form" id="email-compose-form">
+      <div class="form-field">
+        <label for="email-to">To</label>
+        <input id="email-to" type="text" value="Scientist Egong &lt;scientistegong08@gmail.com&gt;" readonly>
+      </div>
+      <div class="form-field">
+        <label for="email-subject">Subject</label>
+        <input id="email-subject" name="subject" type="text" required placeholder="e.g. Internship opportunity, collaboration, or question">
+      </div>
+      <div class="form-field">
+        <label for="email-body">Message</label>
+        <textarea id="email-body" name="body" rows="7" required placeholder="Write your email here..."></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="btn" type="submit">Send email</button>
+        <a class="btn o" id="email-gmail-btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=scientistegong08@gmail.com" target="_blank" rel="noopener noreferrer">Open in Gmail</a>
+        <a class="btn o" id="email-outlook-btn" href="https://outlook.live.com/mail/0/deeplink/compose?to=scientistegong08@gmail.com" target="_blank" rel="noopener noreferrer">Open in Outlook</a>
+      </div>
+      <div class="form-status" id="email-status" hidden role="status" aria-live="polite">
+        <p><strong>Email ready for Scientist Egong.</strong> If your device's default mail app didn't open automatically, use <strong>Open in Gmail</strong>, <strong>Open in Outlook</strong>, or copy the email address below.</p>
+        <div class="form-status-actions">
+          <a class="btn" id="email-mailto-retry" href="mailto:scientistegong08@gmail.com">Open Mail App</a>
+          <button class="btn o" id="email-copy-btn" type="button">Copy message</button>
+        </div>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-name">Scientist Egong</p>
+    <p class="footer-focus">Data Analytics &middot; Machine Learning</p>
+    <a href="email.html">scientistegong08@gmail.com</a>
+    <p class="footer-stack">Built with HTML, CSS &amp; JavaScript</p>
+    <p class="footer-copy">&copy; 2026 Scientist Egong. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

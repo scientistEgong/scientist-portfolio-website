@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="CV of Scientist Egong, data analyst and Computer Engineering undergraduate.">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <title>CV · Scientist Egong</title>
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/base.css">
@@ -17,8 +18,26 @@
   <nav aria-label="Primary"><ul><li><a href="index.html#work">Featured work</a></li><li><a href="projects/">All projects</a></li><li><a href="cv.html" aria-current="page">CV</a></li><li><a href="credentials/">Credentials</a></li><li><a href="about.html">About me</a></li></ul></nav>
 </div></header>
 <main id="main" class="cv-page">
-  <div class="cv-actions"><a href="index.html">Back to portfolio</a><div><button class="cv-download-link" id="cv-download" type="button">Download CV (PDF)</button><button class="cv-download-link" type="button" onclick="window.print()">Print / Save as PDF</button></div></div>
-  <article class="cv-sheet" aria-label="Curriculum vitae">
+  <div class="cv-actions"><a href="index.html">Back to portfolio</a><div><button class="cv-download-link" id="cv-download" type="button" data-cv-download>Download CV (PDF)</button><button class="cv-download-link" type="button" onclick="window.print()">Print / Save as PDF</button></div></div>
+  <div class="cv-lock-frame">
+    <section class="cv-lock-overlay" aria-labelledby="cv-lock-title">
+      <div class="cv-lock-card">
+        <div class="cv-lock-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="11" width="16" height="10" rx="2"/>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+          </svg>
+        </div>
+        <p class="cv-lock-eyebrow">Data privacy lock</p>
+        <h1 class="cv-lock-title" id="cv-lock-title">CV preview is locked</h1>
+        <p class="cv-lock-copy">For data privacy, the CV text on this page is unreadable on screen. Download the CV (PDF) or open Print / Save as PDF to preview the full document.</p>
+        <div class="cv-lock-actions">
+          <button class="cv-lock-btn primary" type="button" data-cv-download>Download CV (PDF)</button>
+          <button class="cv-lock-btn" type="button" onclick="window.print()">Print / Save as PDF</button>
+        </div>
+      </div>
+    </section>
+    <article class="cv-sheet" aria-label="Curriculum vitae" aria-hidden="true" inert>
     <header class="cv-heading">
       <div>
         <h1 data-cv="name">Scientist Egong</h1>
@@ -48,6 +67,7 @@
         <div><dt>Libraries &amp; frameworks</dt><dd>pandas, NumPy, scikit-learn, XGBoost, TensorFlow, Keras, PyTorch</dd></div>
         <div><dt>Tools &amp; notebooks</dt><dd>Power BI, Streamlit, Docker, Git, GitHub, CI/CD, Google Colab, Jupyter</dd></div>
         <div><dt>Technical communication</dt><dd>Research writing, technical documentation, data storytelling, analytical reporting</dd></div>
+        <div><dt>AI tools &amp; workflows</dt><dd>Claude Code, Codex, Kombai, Antigravity, ChatGPT, Lovable</dd></div>
       </dl>
     </section>
 
@@ -88,6 +108,7 @@
         <p>Open to internships and entry-level roles</p>
     </section>
   </article>
+  </div>
 </main>
 <script src="js/cv-export.js" defer></script>
 </body>
