@@ -14,4 +14,4 @@ A lightweight, responsive portfolio built with static HTML, CSS, and a small van
 ## Hosting
 
 Hosted on Vercel:
-Link: https://www.scientist-portfolio-website.vercel.app
+Link: https://scientist-portfolio-website.vercel.app/
