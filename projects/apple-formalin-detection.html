@@ -54,6 +54,9 @@
         <div><h3>MobileNetV3Small &ndash; fine-tuned</h3><p>87.92% accuracy</p><p>93.76% precision &middot; 89.28% recall &middot; 91.46% F1</p></div>
       </div>
       <figure class="project-visual"><img src="../assets/images/apple-quality-prediction-flow.svg" alt="Prediction flow: upload an apple photo, prepare it, run a CNN model, and show one of two classes with a confidence score"><figcaption>How the app turns an uploaded photo into a model prediction.</figcaption></figure>
+      <figure class="project-visual"><img src="../assets/images/prediction.png" alt="Apple Quality AI result showing a Fresh prediction with 57.01 percent confidence and a low-confidence notice"><figcaption>Example prediction from the app. This Fresh result has 57.01% confidence and is flagged as low confidence.</figcaption></figure>
+      <figure class="project-visual"><img src="../assets/images/apple predictions..png" alt="App comparison table showing predictions and confidence from six apple classification models"><figcaption>The app can run six model variants on the same image and compare their predicted class and confidence. In this example, all six predict Fresh, though confidence varies substantially.</figcaption></figure>
+      <figure class="project-visual"><img src="../assets/images/Screenshot 2026-12-06 154752.png" alt="Grad-CAM explainability view showing an original apple photo beside its colored Grad-CAM overlay"><figcaption>Grad-CAM highlights image regions that influenced the model's prediction. The heatmap helps inspect model attention, but does not prove that a prediction is correct or that the highlighted features are causally meaningful.</figcaption></figure>
       <figure class="project-visual"><img src="../assets/images/apple-quality-model-comparison.svg" alt="Bar chart comparing reported test accuracy: custom CNN 98.42 percent, frozen MobileNetV3Small 85.61 percent, and fine-tuned MobileNetV3Small 87.92 percent; training stopped at 34 of 50 planned epochs"><figcaption>Reported test accuracy and the training limit. Scores can change on new data.</figcaption></figure>
       <p class="project-note">The classes are not balanced: the README reports 690 Fresh images and 262 Formalin-mixed images in the test set. Accuracy alone may hide errors on the smaller class.</p>
     </div>
@@ -68,7 +71,7 @@
   </section>
   <section class="project-section" aria-labelledby="limits"><h2 id="limits">Limitations</h2>
     <ul class="project-bullets">
-      <li><strong>Uneven class counts:</strong> the test set has many more Fresh images than Formalin-mixed images. Overall accuracy can make performance on the smaller class look better than it is.</li>
+      <li><strong>Uneven training data and generalization:</strong> the training data is imbalanced. In my observed results, the model generalizes better to Fresh apples and does not generalize as well to Formalin-mixed apples. It often gives Formalin-mixed predictions low confidence, which signals uncertainty; with more representative Formalin-mixed training examples and further training, performance may improve, but that needs to be confirmed with a balanced, separate test set.</li>
       <li><strong>Training time:</strong> I planned 50 epochs but stopped training at 34 because time and computing resources were limited. The model may not have reached its best result.</li>
       <li><strong>Dataset:</strong> public image datasets may not match apples photographed in shops, homes, or farms under different lighting and camera conditions.</li>
       <li><strong>Food safety:</strong> an image classifier cannot detect chemicals or confirm formalin. It should not be used to make food safety decisions.</li>
