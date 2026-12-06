@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">Apple AI prediction example</title><desc id="desc">A framed Apple Quality AI prediction screenshot showing a Fresh prediction with low confidence, alongside a note about interpreting confidence.</desc>
+<rect width="1200" height="700" rx="24" fill="#f6f7f1"/>
+<text x="56" y="62" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#66805f">LIVE APP EXAMPLE</text>
+<text x="56" y="110" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#203d2b">A prediction can be uncertain</text>
+<text x="56" y="143" font-family="Arial,sans-serif" font-size="16" fill="#647267">The interface reports both the predicted class and the model's confidence.</text>
+<rect x="48" y="174" width="1104" height="552" rx="20" fill="#fff" stroke="#d9e1d7" stroke-width="2"/>
+<rect x="64" y="190" width="1072" height="520" rx="12" fill="#0d1117"/>
+<image href="prediction.png" x="68" y="194" width="1064" height="512" preserveAspectRatio="xMidYMid meet"/>
+<rect x="48" y="750" width="1104" height="100" rx="16" fill="#fff8ec" stroke="#ead9b8" stroke-width="2"/>
+<circle cx="91" cy="800" r="19" fill="#c99a4b"/><text x="91" y="807" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#fff">!</text>
+<text x="127" y="789" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#5b482d">Fresh · 57.01% confidence</text>
+<text x="127" y="818" font-family="Arial,sans-serif" font-size="14" fill="#78694e">The app flags this result as low confidence, a useful signal to treat the prediction cautiously.</text>
+</svg>
