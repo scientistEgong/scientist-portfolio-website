@@ -1,9 +1,15 @@
 (() => {
+  // ============================================================
+  // 1. Export setup and document references
+  // ============================================================
   const buttons = document.querySelectorAll('[data-cv-download], #cv-download');
   const sheet = document.querySelector('.cv-sheet');
   if (!buttons.length || !sheet) return;
   const exportPdf = () => {
 
+  // ============================================================
+  // 2. PDF page, text, and measurement helpers
+  // ============================================================
   const pageWidth = 595.28;
   const pageHeight = 841.89;
   const margin = 48;
@@ -22,6 +28,9 @@
     return measureContext.measureText(ascii(value)).width;
   };
 
+  // ============================================================
+  // 3. PDF page construction
+  // ============================================================
   const pages = [];
   const pageLinks = [];
   let commands;

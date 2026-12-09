@@ -1,3 +1,6 @@
+/* ============================================================
+   1. Design tokens and global defaults
+   ============================================================ */
 :root {
   --bg: #fff;
   --fg: #0c0c0d;
@@ -9,6 +12,9 @@
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: light;
 }
+/* ============================================================
+   2. Theme overrides
+   ============================================================ */
 body[data-theme="dark"] {
   --bg: #0c0c0d;
   --fg: #fff;
@@ -18,6 +24,9 @@ body[data-theme="dark"] {
   --focus: #8aaaff;
   color-scheme: dark;
 }
+/* ============================================================
+   3. Reset, typography, and shared utility styles
+   ============================================================ */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
@@ -55,6 +64,9 @@ button { font: inherit; }
   color: var(--bg);
 }
 .skip:focus { left: 8px; }
+/* ============================================================
+   4. Accessibility and print behavior
+   ============================================================ */
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print {
   header.top, .cta, .theme-toggle, footer .np { display: none; }

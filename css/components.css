@@ -1,3 +1,6 @@
+/* ============================================================
+   1. Project, page, and case-study components
+   ============================================================ */
 .project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 38px; }
 .project-entry { min-width: 0; padding-top: 18px; border-top: 1px solid var(--line); }
 .project-entry h3 { margin: 0 0 8px; font: 400 clamp(1.3rem, 3vw, 1.75rem)/1.2 var(--serif); }
@@ -121,6 +124,9 @@
 .cv-lock-btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border: 1px solid #171717; border-radius: 2px; background: transparent; color: #171717; font: 600 .86rem var(--sans); cursor: pointer; }
 .cv-lock-btn.primary { background: #171717; color: #fff; }
 .cv-lock-btn:hover { opacity: .85; }
+/* ============================================================
+   2. CV and screen-only presentation
+   ============================================================ */
 @media screen {
   .cv-lock-frame .cv-sheet { user-select: none; -webkit-user-select: none; pointer-events: none; }
   .cv-lock-frame .cv-sheet > * { filter: blur(11px); opacity: .32; }
@@ -166,6 +172,9 @@
 .project-card .card-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin-top: auto; padding-top: 18px; }
 .project-card > .card-link { margin-top: auto; padding-top: 18px; font-size: .88rem; font-weight: 600; }
 .project-card .card-actions .card-link, .project-card .repo-link, .project-card .demo-link { margin: 0; padding: 0; font-size: .88rem; font-weight: 600; }
+/* ============================================================
+   3. Component responsive behavior
+   ============================================================ */
 @media (max-width: 900px) {
   .project-heading { grid-template-columns: 1fr; }
   .project-section-about { grid-template-columns: 1fr; }
@@ -218,6 +227,9 @@
   .project-caution { padding: 14px; }
 }
 @page { size: A4; margin: 10mm 12mm; }
+/* ============================================================
+   4. Print layout
+   ============================================================ */
 @media print {
   body.cv-body { background: #fff !important; color: #171717; font-size: 9pt; }
   .cv-site-header, .cv-actions, .cv-lock-overlay { display: none !important; }

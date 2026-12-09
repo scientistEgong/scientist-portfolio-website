@@ -1,4 +1,7 @@
 (() => {
+  // ============================================================
+  // 1. Theme controls
+  // ============================================================
   const themeToggle = document.querySelector('#theme-toggle');
 
   const applyTheme = (dark) => {
@@ -25,6 +28,9 @@
     });
   }
 
+  // ============================================================
+  // 2. Featured project rotation
+  // ============================================================
   // Show a changing selection on the homepage; the Projects page lists them all.
   const projectList = document.querySelector('#featured-projects');
   if (projectList) {
@@ -39,6 +45,9 @@
     });
   }
 
+  // ============================================================
+  // 3. Featured credential rotation
+  // ============================================================
   // Feature one credential on the homepage; additional cards can rotate into this spot.
   const credentialList = document.querySelector('#featured-credentials');
   if (credentialList) {

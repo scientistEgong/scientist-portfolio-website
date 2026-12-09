@@ -1,3 +1,6 @@
+/* ============================================================
+   1. Site header and navigation
+   ============================================================ */
 header.top {
   position: sticky;
   top: 0;
@@ -319,6 +322,9 @@ footer .c { display: flex; flex-wrap: wrap; justify-content: space-between; gap:
 .site-footer a:hover, .site-footer a:focus-visible { text-decoration: underline; }
 .footer-stack, .footer-copy { font-size: .76rem; white-space: nowrap; }
 
+/* ============================================================
+   2. Responsive layout adjustments
+   ============================================================ */
 @media (min-width: 900px) {
   .hero { grid-template-columns: 1.6fr 1fr; align-items: end; gap: 72px; }
 }
