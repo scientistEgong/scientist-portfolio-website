@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- ============================================================
+     1. Document metadata and shared styles
+     ============================================================ -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Preliminary data quality and exploratory analysis of a synthetic Nigerian retail transactions sample.">
+<title>Fintech Payment Performance and Merchant Intelligence · Scientist Egong</title>
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- ============================================================
+     2. Global navigation
+     ============================================================ -->
+<header class="top">
+<div class="c bar">
+<a class="logo" href="../index.html"><img src="../assets/images/profile-portrait.jpeg" alt=""><span>Scientist Egong</span></a>
+<nav aria-label="Primary"><ul><li><a href="../index.html#work">Featured work</a></li><li><a href="index.html" aria-current="page">All projects</a></li><li><a href="../cv.html">CV</a></li><li><a href="../credentials/">Credentials</a></li><li><a href="../about.html">About me</a></li></ul></nav>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+<a class="btn" href="../index.html#contact">Get in touch</a>
+</div>
+</header>
+<!-- ============================================================
+     3. Project case study
+     ============================================================ -->
+<main id="main" class="c project-detail">
+  <header class="page-header project-heading">
+    <div class="project-heading-copy">
+      <a class="back-link" href="index.html">Back to projects</a>
+      <p class="eyebrow">Data analytics &middot; Fintech</p>
+      <h1>Fintech Payment Performance and Merchant Intelligence</h1>
+      <p>This project is under development. The current stage profiles data quality and explores a 100,000-row sample of Nigerian retail transactions before deeper SQL analysis.</p>
+    </div>
+    <figure class="project-hero-image"><img src="../assets/images/payment-monthly-transaction-value.webp" alt="Line chart of monthly total transaction value from January 2023 through December 2024"><figcaption>Monthly transaction value in the inspected sample.</figcaption></figure>
+  </header>
+  <div class="project-actions" aria-label="Project links">
+    <a class="btn" href="https://github.com/scientistEgong/payment_performance_analysis" target="_blank" rel="noopener noreferrer">View GitHub repository</a>
+    <a class="text-link" href="https://huggingface.co/datasets/electricsheepafrica/nigerian-banking-retail-transactions" target="_blank" rel="noopener noreferrer">Dataset source</a>
+    <a class="text-link" href="https://github.com/scientistEgong/payment_performance_analysis/blob/main/docs/data_quality_report.md" target="_blank" rel="noopener noreferrer">Data quality report</a>
+  </div>
+  <section class="project-section" aria-labelledby="overview"><h2 id="overview">Project overview</h2>
+    <div class="case-content">
+      <p>The analysis uses a shuffled 100,000-row sample from the Nigerian Banking Retail Transactions dataset by Electric Sheep Africa. The sample has 16 original columns, timestamps from January 2023 to December 2024, and monetary values in Nigerian naira.</p>
+      <p>The data is synthetic and educational. Findings describe this sample and should not be read as evidence of real Nigerian banking performance.</p>
+      <div class="project-facts">
+        <div><h3>Sample</h3><p>100,000 transaction records</p></div>
+        <div><h3>Period</h3><p>January 2023–December 2024</p></div>
+        <div><h3>Original fields</h3><p>16 transaction, customer, merchant, location, and outcome columns</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="project-section" aria-labelledby="quality"><h2 id="quality">Data quality review</h2>
+    <div class="project-model-content">
+      <p>Merchant names and merchant category codes are both missing from 59,892 records (59.89%); device identifiers are missing from 54,865 (54.86%). Exact duplicate rows and repeated transaction IDs were both zero in the sample.</p>
+      <p>The normalized LGA and state fields also matched across the inspected sample, with the LGA field carrying an extra suffix. These are sample-level observations; the raw dataset was preserved during the audit.</p>
+      <figure class="project-visual"><img src="../assets/images/payment-missing-fields-by-channel.webp" alt="Grouped bar chart showing missing merchant name, merchant category code, and device ID records as percentages by payment channel"><figcaption>Missing merchant and device information by payment channel. Merchant analysis is limited to records with available merchant fields.</figcaption></figure>
+      <figure class="project-visual"><img src="../assets/images/payment-sql-duplicate-check.webp" alt="SQL duplicate transaction check returning 100,000 total records, 100,000 unique transaction IDs, and zero duplicate records"><figcaption>SQL validation check: 100,000 records, 100,000 unique transaction IDs, and no duplicate transaction IDs in the imported sample.</figcaption></figure>
+    </div>
+  </section>
+  <section class="project-section" aria-labelledby="eda"><h2 id="eda">Preliminary exploration</h2>
+    <div class="project-model-content">
+      <p>Successful transactions account for 92.02% of the sample, failed transactions 6.99%, pending transactions 0.81%, and reversed transactions 0.18%. The analysis keeps pending and reversed outcomes separate from failures.</p>
+      <p>Mobile is the most frequent channel at 34.96%, followed by POS at 29.94% and ATM at 19.93%. These are transaction counts; value and failure-rate comparisons by channel remain separate questions.</p>
+      <figure class="project-visual"><img src="../assets/images/payment-monthly-transaction-count.webp" alt="Line chart of monthly transaction count from January 2023 through December 2024"><figcaption>Monthly transaction count across the two-year sample period.</figcaption></figure>
+      <p>Transaction amounts are positively skewed in the sample: the median is ₦13,300, compared with a mean of ₦66,231. The largest observed amount is ₦5,000,000. Further checks are needed before deciding whether large values or zero closing balances require treatment.</p>
+    </div>
+  </section>
+  <section class="project-section" aria-labelledby="next"><h2 id="next">Work in progress</h2>
+    <ul class="project-bullets">
+      <li>Complete merchant category code mapping and merchant-segment classification.</li>
+      <li>Investigate missing merchant and device information before deciding how to handle it.</li>
+      <li>Check balance movements, extreme transaction amounts, and the cleaned dataset against the raw sample.</li>
+      <li>Extend the SQL analysis and develop the business insights as the project progresses.</li>
+    </ul>
+  </section>
+  <section class="project-section" aria-labelledby="tools"><h2 id="tools">Tools used</h2>
+    <div class="case-content"><p>Python, Pandas, Excel, SQL, and PostgreSQL.</p><p>The notebooks also use NumPy, Matplotlib, Seaborn, and Plotly for inspection and visual analysis.</p></div>
+  </section>
+</main>
+<footer class="site-footer"><div class="container">
+  <p class="footer-name">Scientist Egong</p><p class="footer-focus">Data Analytics &middot; Machine Learning</p>
+  <a href="../email.html">scientistegong08@gmail.com</a>
+  <p class="footer-stack">Built with HTML, CSS &amp; JavaScript</p><p class="footer-copy">&copy; 2026 Scientist Egong. All rights reserved.</p>
+</div></footer>
+<script src="../js/main.js" defer></script>
+</body>
+</html>
