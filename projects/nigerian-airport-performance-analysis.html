@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- ============================================================
+     1. Document metadata and shared styles
+     ============================================================ -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="An in-progress analysis of Nigerian domestic flight and airport performance using a synthetic dataset.">
+<title>Nigerian Airport Performance Analysis · Scientist Egong</title>
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- ============================================================
+     2. Global navigation
+     ============================================================ -->
+<header class="top">
+<div class="c bar">
+<a class="logo" href="../index.html"><img src="../assets/images/profile-portrait.jpeg" alt=""><span>Scientist Egong</span></a>
+<nav aria-label="Primary"><ul><li><a href="../index.html#work">Featured work</a></li><li><a href="index.html" aria-current="page">All projects</a></li><li><a href="../cv.html">CV</a></li><li><a href="../credentials/">Credentials</a></li><li><a href="../about.html">About me</a></li></ul></nav>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+<a class="btn" href="../index.html#contact">Get in touch</a>
+</div>
+</header>
+<!-- ============================================================
+     3. Project case study
+     ============================================================ -->
+<main id="main" class="c project-detail">
+  <header class="page-header project-heading">
+    <div class="project-heading-copy">
+      <a class="back-link" href="index.html">Back to projects</a>
+      <p class="eyebrow">Data analytics &middot; Aviation</p>
+      <h1>Nigerian Airport Performance Analysis</h1>
+      <p>This project is in progress. The current work cleans and summarizes a synthetic Nigerian domestic-flight dataset and compares airline operational performance. Airport-level analysis is still being developed.</p>
+    </div>
+    <figure class="project-hero-image"><img src="../assets/images/after%20cleaning.png" alt="Cleaned Nigerian domestic-flight worksheet in Excel, with flight dates, airline names, and airport fields"><figcaption>Cleaned flight table prepared for analysis in Excel.</figcaption></figure>
+  </header>
+  <div class="project-actions" aria-label="Project links">
+    <a class="btn" href="https://github.com/scientistEgong/Nigerian_airport_performance_analysis" target="_blank" rel="noopener noreferrer">View GitHub repository</a>
+  </div>
+  <section class="project-section" aria-labelledby="overview"><h2 id="overview">Project overview</h2>
+    <div class="case-content">
+      <p>The current cleaned dataset contains 3,001 flight records across eight domestic airlines. The analysis compares flight volume, on-time performance, delays, and cancellations.</p>
+      <p>The dataset is synthetic and educational, not official Nigerian aviation statistics. The current findings describe the dataset only.</p>
+    </div>
+  </section>
+  <section class="project-section" aria-labelledby="preparation"><h2 id="preparation">Data preparation</h2>
+    <div class="project-model-content">
+      <p>The workbook includes the raw data, an analysis worksheet, data quality checks, pivot tables, dashboards, and insights. These screenshots show the work in progress.</p>
+      <figure class="project-visual"><img src="../assets/images/before%20cleaning%20nigerian%20airport%20project..png" alt="Raw Nigerian domestic-flight worksheet in Excel before cleaning, showing flight identifiers and origin and destination airport fields"><figcaption>Raw worksheet before cleaning, with flight identifiers and airport fields.</figcaption></figure>
+      <figure class="project-visual"><img src="../assets/images/after%20cleaning.png" alt="Cleaned flight worksheet in Excel, including date, weekday, month, airline, and airport fields"><figcaption>Cleaned worksheet with derived date fields and airline names.</figcaption></figure>
+      <figure class="project-visual"><img src="../assets/images/pivot%20analysis.png" alt="Excel pivot table worksheet summarizing flight status, delay duration, delay reasons, and airline performance"><figcaption>Pivot-table worksheet summarizing flight status and operational categories.</figcaption></figure>
+    </div>
+  </section>
+  <section class="project-section" aria-labelledby="findings"><h2 id="findings">Analysis so far</h2>
+    <div class="case-content">
+      <p>In the current airline-level analysis, 45.48% of flights are classified as on-time, 39.99% as delayed, and 3.07% as cancelled. Green Africa Airways and Ibom Air have the highest on-time rates in this dataset; Max Air has the highest delay rate.</p>
+      <p>Counts and rates are considered together because airlines operate at different scales. These results do not yet explain why delays occur or establish airport-level performance.</p>
+    </div>
+  </section>
+  <section class="project-section" aria-labelledby="next-steps"><h2 id="next-steps">Work in progress</h2>
+    <ul class="project-bullets">
+      <li>Continue the airport-level performance analysis.</li>
+      <li>Investigate where delays are concentrated across airports, routes, and time periods.</li>
+      <li>Add methods, findings, and recommendations as the analysis is completed.</li>
+    </ul>
+  </section>
+</main>
+<footer class="site-footer"><div class="container">
+  <p class="footer-name">Scientist Egong</p><p class="footer-focus">Data Analytics &middot; Machine Learning</p>
+  <a href="../email.html">scientistegong08@gmail.com</a>
+  <p class="footer-stack">Built with HTML, CSS &amp; JavaScript</p><p class="footer-copy">&copy; 2026 Scientist Egong. All rights reserved.</p>
+</div></footer>
+<script src="../js/main.js" defer></script>
+</body>
+</html>
